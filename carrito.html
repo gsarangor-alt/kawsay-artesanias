@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito de Compras</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <h2 style="margin-left:20px;">Carrito de Compras</h2>
+</header>
+
+<main style="padding: 20px;">
+    <div id="carrito"></div>
+</main>
+
+<footer>
+    <p>© 2025 Kawsay Artesanías</p>
+</footer>
+
+<script>
+    const area = document.getElementById("carrito");
+    const producto = JSON.parse(localStorage.getItem("productoSeleccionado"));
+
+    if (producto) {
+        area.innerHTML = `
+            <h3>Producto seleccionado:</h3>
+            <img src="${producto.imagen}" alt="${producto.nombre}" width="220" style="border-radius:8px;">
+            <p><strong>${producto.nombre}</strong></p>
+            <p>Precio: $${producto.precio}</p>
+            <button onclick="confirmar()">Finalizar compra</button>
+        `;
+    } else {
+        area.innerHTML = "<p>No hay productos en el carrito.</p>";
+    }
+
+    function confirmar() {
+        alert("¡Compra realizada con éxito!");
+    }
+</script>
+
+</body>
+</html>
